@@ -1,26 +1,197 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
+/* Design tokens as standard CSS variables (no Tailwind at-rules to satisfy linters) */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand palette */
+  --color-brand-900: #0E2F56;
+  --color-brand-300: #2DA9E8;
+  --color-accent-500: #3ED6A6;
+  --color-gray-700: #4B5563;
+
+  /* Font variable mapping (used directly below) */
+  --font-sans: var(--font-inter);
+
+  /* Base surface/tokens */
+  --bg: #ffffff;
+  --text: #374151; /* gray-700 */
+  --muted-text: #6B7280; /* gray-500/600 */
+  --heading: #0E2F56; /* brand-900 */
+  --card-bg: #ffffff;
+  --border-color: #E5E7EB; /* gray-200 */
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.dark {
+  --bg: #0B1220; /* deep blue-ish */
+  --text: #E5E7EB; /* gray-200 */
+  --muted-text: #9CA3AF; /* gray-400 */
+  --heading: #F8FAFC; /* near white */
+  --card-bg: #0f172a; /* slate-900 */
+  --border-color: #1f2937; /* gray-800 */
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-poppins);
+    font-weight: 600;
+    color: var(--heading);
+  }
+
+  h1 {
+    font-size: 2.25rem;
+  }
+
+  h2 {
+    font-size: 1.875rem;
+  }
+
+  h3 {
+    font-size: 1.5rem;
+  }
+
+  @media (min-width: 768px) {
+    h1 {
+      font-size: 3rem;
+    }
+    h2 {
+      font-size: 2.25rem;
+    }
+    h3 {
+      font-size: 1.875rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    h1 {
+      font-size: 3.75rem;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 500;
+    border-radius: 0.5rem;
+    transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+
+  .btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(62, 214, 166, 0.5);
+  }
+
+  .btn-primary { background-color: var(--color-accent-500); color: #ffffff; }
+
+  .btn-primary:hover { filter: brightness(0.95); }
+
+  .btn-secondary { background-color: var(--color-brand-900); color: #ffffff; }
+
+  .btn-secondary:hover { filter: brightness(0.95); }
+
+  .btn-outline { border: 2px solid var(--color-brand-900); color: var(--color-brand-900); background-color: transparent; }
+
+  .btn-outline:hover { background-color: var(--color-brand-900); color: #ffffff; }
+
+  .container-custom {
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 80rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .container-custom {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container-custom {
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+  }
+
+  .section {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+
+  @media (min-width: 768px) {
+    .section {
+      padding-top: 6rem;
+      padding-bottom: 6rem;
+    }
+  }
+
+  /* Surface helper for card-like containers (light/dark aware) */
+  .surface {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+  }
+
+  /* Scroll-reveal animations */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+
+  .reveal-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Micro-interactions */
+  a,
+  button {
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  a:active,
+  button:active {
+    transform: scale(0.98);
+  }
+
+  input:focus,
+  textarea:focus,
+  select:focus {
+    outline: 2px solid var(--color-accent-500);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    a,
+    button {
+      transition: none;
+    }
+  }
 }

@@ -1,0 +1,10 @@
+.heroWrap{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(135deg, var(--color-brand-900) 0%, var(--color-brand-300) 100%)}
+.heroWrap:before{content:"";position:absolute;inset:auto -10%  -40% -10%;height:60rem;background:radial-gradient(60rem 60rem at 50% 0%, rgba(62,214,166,0.35), transparent 60%);filter:blur(40px);z-index:0;animation:glow 8s ease-in-out infinite alternate}
+@keyframes glow{0%{opacity:0.6}100%{opacity:1}}
+.heroInner{position:relative;z-index:1;padding-top:6rem;padding-bottom:6rem}
+@media (min-width:768px){.heroInner{padding-top:7rem;padding-bottom:7rem}}
+.kpis{display:inline-flex;gap:3rem;align-items:center;justify-content:center}
+.card{transition:transform .3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow .3s cubic-bezier(0.4, 0, 0.2, 1), background-color .2s ease}
+.card:hover{transform:translateY(-4px) scale(1.01);box-shadow:0 20px 40px rgba(14,47,86,.15)}
+.chip{background:rgba(255,255,255,.85);backdrop-filter:saturate(1.1) blur(4px);color:var(--color-brand-900);border:1px solid rgba(255,255,255,.6);border-radius:9999px;padding:.5rem 1rem;font-weight:500;transition:transform .2s ease, box-shadow .2s ease}
+.chip:hover{transform:scale(1.05);box-shadow:0 4px 12px rgba(62,214,166,.2)}

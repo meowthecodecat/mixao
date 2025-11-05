@@ -1,0 +1,11 @@
+# *
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+
+# Host
+Host: https://mixao.fr
+
+# Sitemaps
+Sitemap: https://mixao.fr/sitemap.xml
