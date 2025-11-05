@@ -60,7 +60,7 @@ export default function ServicesPage() {
               Des solutions de propreté adaptées à chaque type d&apos;environnement. Équipes
               qualifiées, matériel professionnel, produits éco-responsables.
             </p>
-            <div className="grid md:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
               {services.map((service) => (
                 <div
                   key={service.slug}
@@ -88,12 +88,7 @@ export default function ServicesPage() {
                       </li>
                     ))}
                   </ul>
-                  <Link
-                    href={`/services/${service.slug}`}
-                    className="text-brand-900 font-medium hover:text-brand-300"
-                  >
-                    En savoir plus →
-                  </Link>
+                  {/* Intentionally removed the "En savoir plus" link per request */}
                 </div>
               ))}
             </div>

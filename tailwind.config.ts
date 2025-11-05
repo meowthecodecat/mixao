@@ -15,7 +15,8 @@ const config: Config = {
           300: '#2DA9E8',
         },
         accent: {
-          500: '#3ED6A6',
+          500: '#FF6B35', // Orange premium
+          400: '#FF8C61', // Variante claire
         },
       },
       fontFamily: {

@@ -2,10 +2,11 @@
 
 /* Design tokens as standard CSS variables (no Tailwind at-rules to satisfy linters) */
 :root {
-  /* Brand palette */
+  /* Brand palette - Premium colors */
   --color-brand-900: #0E2F56;
   --color-brand-300: #2DA9E8;
-  --color-accent-500: #3ED6A6;
+  --color-accent-500: #FF6B35; /* Orange vif premium au lieu du vert menthe */
+  --color-accent-400: #FF8C61; /* Variante claire */
   --color-gray-700: #4B5563;
 
   /* Font variable mapping (used directly below) */
@@ -18,6 +19,17 @@
   --heading: #0E2F56; /* brand-900 */
   --card-bg: #ffffff;
   --border-color: #E5E7EB; /* gray-200 */
+}
+
+/* Hide scrollbar but keep functionality */
+::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+}
+
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 .dark {
@@ -102,15 +114,15 @@
 
   .btn-primary { background-color: var(--color-accent-500); color: #ffffff; }
 
-  .btn-primary:hover { filter: brightness(0.95); }
+  .btn-primary:hover { filter: brightness(1.1); transform: translateY(-1px); }
 
   .btn-secondary { background-color: var(--color-brand-900); color: #ffffff; }
 
-  .btn-secondary:hover { filter: brightness(0.95); }
+  .btn-secondary:hover { filter: brightness(1.1); transform: translateY(-1px); }
 
   .btn-outline { border: 2px solid var(--color-brand-900); color: var(--color-brand-900); background-color: transparent; }
 
-  .btn-outline:hover { background-color: var(--color-brand-900); color: #ffffff; }
+  .btn-outline:hover { background-color: var(--color-brand-900); color: #ffffff; transform: translateY(-1px); }
 
   .container-custom {
     margin-left: auto;

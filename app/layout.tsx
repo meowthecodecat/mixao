@@ -24,6 +24,14 @@ export const metadata: Metadata = {
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/logo.ico', sizes: 'any' },
+    ],
+    shortcut: '/logo.ico',
+    apple: '/logo_mixao.png',
+  },
   keywords: [
     'nettoyage professionnel',
     'entreprise propreté',

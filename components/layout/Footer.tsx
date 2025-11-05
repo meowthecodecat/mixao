@@ -57,11 +57,6 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/mentions-legales" className="text-gray-300 hover:text-white">
-                  Mentions légales
-                </Link>
-              </li>
-              <li>
                 <Link href="/rgpd" className="text-gray-300 hover:text-white">
                   RGPD
                 </Link>

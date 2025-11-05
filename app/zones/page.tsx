@@ -64,7 +64,7 @@ export default function ZonesPage() {
         <section className="section bg-gray-50 dark:bg-gray-900">
           <div className="container-custom max-w-5xl">
             <h1 className="text-center mb-6">Nos Zones d&apos;Intervention en Île-de-France</h1>
-            <p className="text-center text-gray-600 text-lg max-w-3xl mx-auto mb-12">
+            <p className="text-center text-gray-600 dark:text-gray-300 text-lg max-w-3xl mx-auto mb-12">
               Mixao intervient dans toute l&apos;Île-de-France pour assurer le nettoyage
               professionnel de vos bureaux, copropriétés et commerces. Proximité et réactivité
               garanties.
@@ -72,11 +72,11 @@ export default function ZonesPage() {
 
             <div className="grid md:grid-cols-2 gap-8 mb-12">
               {zones.map((zone, index) => (
-                <div key={index} className="bg-white rounded-lg shadow-sm p-6">
-                  <h2 className="text-2xl mb-4 text-brand-900">{zone.department}</h2>
-                  <ul className="grid grid-cols-2 gap-2">
+                <div key={index} className="surface rounded-lg shadow-sm p-6">
+                  <h2 className="text-2xl mb-4 text-brand-900 dark:text-white">{zone.department}</h2>
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     {zone.cities.map((city, cityIndex) => (
-                      <li key={cityIndex} className="flex items-center text-gray-700">
+                      <li key={cityIndex} className="flex items-center text-gray-700 dark:text-gray-300">
                         <svg
                           className="w-4 h-4 text-accent-500 mr-2 flex-shrink-0"
                           fill="none"
@@ -114,7 +114,7 @@ export default function ZonesPage() {
                 <Link href="/devis" className="btn btn-primary">
                   Demander un devis
                 </Link>
-                <Link href="/contact" className="btn bg-white text-brand-900 hover:bg-gray-100">
+                <Link href="/contact" className="btn border-2 border-white/20 bg-white/10 backdrop-blur text-white hover:bg-white/20 hover:border-white/40 transition-all duration-300">
                   Nous contacter
                 </Link>
               </div>

@@ -17,7 +17,6 @@ export default function HomePage() {
       <Header />
       <main>
         <HeroSection />
-        <ProofSection />
         <ServicesSection />
         <ZonesSection />
         <DifferentiatorsSection />
@@ -30,8 +29,9 @@ export default function HomePage() {
 
 function HeroSection() {
   return (
-    <section className={`${styles.heroWrap} section text-white`}>
-      <div className="container-custom">
+    <section className={`${styles.heroWrap} section text-white relative`}>
+      <div className={styles.heroInner} />
+      <div className="container-custom relative z-10">
         <div className="max-w-3xl mx-auto text-center">
           <div className={`${styles.chip} inline-block mb-4`}>Propreté professionnelle B2B</div>
           <h1 className="text-white mb-6">
@@ -42,11 +42,18 @@ function HeroSection() {
             quotidien.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/devis" className="btn btn-primary shadow-lg shadow-accent-500/30">
+            <Link href="/devis" prefetch aria-label="Demander un devis gratuit" className="btn btn-primary cursor-pointer shadow-lg shadow-accent-500/40 hover:shadow-accent-500/60 hover:scale-105 transition-all duration-300 relative z-20">
+              <svg className="w-5 h-5 mr-2 inline-block" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4" />
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9z" />
+              </svg>
               Demander un devis gratuit
             </Link>
-            <a href={`tel:${siteConfig.phone}`} className="btn bg-white text-brand-900 hover:bg-gray-100">
-              Appeler maintenant
+            <a href={`tel:${siteConfig.phone}`} className="btn border-2 border-white/20 bg-white/10 backdrop-blur text-white hover:bg-white/20 hover:border-white/40 transition-all duration-300 relative z-20">
+              <svg className="w-5 h-5 mr-2 inline-block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+              </svg>
+              {siteConfig.phoneDisplay}
             </a>
           </div>
 
@@ -62,79 +69,6 @@ function HeroSection() {
             <div>
               <p className="text-4xl font-bold text-white">100%</p>
               <p className="text-gray-100/90">Agents en CDI</p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div className={styles.heroInner} />
-    </section>
-  );
-}
-
-function ProofSection() {
-  const testimonials = [
-    {
-      id: '1',
-      name: 'Marie Dupont',
-      company: 'Syndic Habitat Plus',
-      role: 'Gestionnaire',
-      content:
-        'Service irréprochable depuis 3 ans. Les agents sont professionnels et à l\'écoute.',
-      rating: 5,
-    },
-    {
-      id: '2',
-      name: 'Jean Martin',
-      company: 'Bureaux Centre Affaires',
-      role: 'Directeur',
-      content:
-        'Qualité constante et réactivité remarquable. Un vrai partenaire de confiance.',
-      rating: 5,
-    },
-  ];
-
-  return (
-    <section className="section bg-gray-50 dark:bg-gray-900">
-      <div className="container-custom">
-        <h2 className="text-center mb-12">Ils nous font confiance</h2>
-        <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-          {testimonials.map((testimonial) => (
-            <div key={testimonial.id} className={`surface p-6 rounded-xl shadow-sm ${styles.card}`}>
-              <div className="flex items-center mb-4">
-                {Array.from({ length: testimonial.rating }).map((_, i) => (
-                  <svg
-                    key={i}
-                    className="w-5 h-5 text-yellow-400"
-                    fill="currentColor"
-                    viewBox="0 0 20 20"
-                  >
-                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                  </svg>
-                ))}
-              </div>
-              <p className="text-gray-700 mb-4">&ldquo;{testimonial.content}&rdquo;</p>
-              <div>
-                <p className="font-semibold text-brand-900">{testimonial.name}</p>
-                <p className="text-sm text-gray-600">
-                  {testimonial.role} - {testimonial.company}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-        <div className="mt-12 text-center">
-          <div className="inline-flex items-center space-x-8">
-            <div>
-              <p className="text-4xl font-bold text-brand-900">95%</p>
-              <p className="text-gray-600">Taux de fidélisation</p>
-            </div>
-            <div>
-              <p className="text-4xl font-bold text-brand-900">+200</p>
-              <p className="text-gray-600">Clients actifs</p>
-            </div>
-            <div>
-              <p className="text-4xl font-bold text-brand-900">100%</p>
-              <p className="text-gray-600">Agents en CDI</p>
             </div>
           </div>
         </div>
@@ -172,7 +106,7 @@ function ServicesSection() {
         <p className="text-center text-gray-600 dark:text-gray-300 mb-12 max-w-2xl mx-auto">
           Des solutions de nettoyage professionnel adaptées à chaque type d&apos;environnement
         </p>
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
           {services.map((service) => (
             <div
               key={service.slug}
@@ -180,12 +114,7 @@ function ServicesSection() {
             >
               <h3 className="mb-3">{service.title}</h3>
               <p className="text-gray-600 dark:text-gray-300 mb-4">{service.description}</p>
-              <Link
-                href={`/services/${service.slug}`}
-                className="text-brand-900 dark:text-brand-300 font-medium hover:text-brand-300"
-              >
-                En savoir plus →
-              </Link>
+              {/* 'En savoir plus' link removed per request */}
             </div>
           ))}
         </div>
@@ -239,21 +168,41 @@ function DifferentiatorsSection() {
       title: 'Agents en CDI',
       description:
         'Tous nos agents de propreté sont en contrat à durée indéterminée, formés et fidélisés.',
+      icon: (
+        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+        </svg>
+      ),
     },
     {
       title: 'Contrôle Qualité',
       description:
         'Audits réguliers et grilles d\'évaluation pour garantir un service constant.',
+      icon: (
+        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      ),
     },
     {
       title: 'Éco-Responsable',
       description:
         'Produits Ecolabel, techniques éco-responsables, réduction des déchets.',
+      icon: (
+        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      ),
     },
     {
       title: 'Réactivité',
       description:
         'Interventions d\'urgence, remplacement immédiat en cas d\'absence.',
+      icon: (
+        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+        </svg>
+      ),
     },
   ];
 
@@ -263,24 +212,14 @@ function DifferentiatorsSection() {
         <h2 className="text-center mb-12">Pourquoi choisir Mixao ?</h2>
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
           {differentiators.map((item, index) => (
-            <div key={index} className="text-center">
-              <div className="w-16 h-16 bg-accent-500 rounded-full flex items-center justify-center mx-auto mb-4">
-                <svg
-                  className="w-8 h-8 text-white"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M5 13l4 4L19 7"
-                  />
-                </svg>
+            <div key={index} className="text-center group">
+              <div className="w-16 h-16 bg-gradient-to-br from-accent-500 to-accent-400 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 shadow-lg shadow-accent-500/30">
+                <div className="text-white">
+                  {item.icon}
+                </div>
               </div>
               <h3 className="text-xl mb-2">{item.title}</h3>
-              <p className="text-gray-600">{item.description}</p>
+              <p className="text-gray-600 dark:text-gray-300">{item.description}</p>
             </div>
           ))}
         </div>
